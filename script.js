@@ -85,3 +85,65 @@
   sync();
   mobile.addEventListener("change", sync);
 })();
+
+// Animasi buka-tutup accordion: Struktur Desa (mobile) dan Lembaga Mitra (mobile).
+(function () {
+  if (!window.Element || !Element.prototype.animate) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var mobile = window.matchMedia("(max-width: 760px)");
+
+  function panel(details) {
+    for (var i = 0; i < details.children.length; i++) {
+      if (details.children[i].tagName !== "SUMMARY") return details.children[i];
+    }
+    return null;
+  }
+
+  function openPanel(details) {
+    var p = panel(details);
+    if (!p) return;
+    p.style.overflow = "hidden";
+    details.open = true;
+    var anim = p.animate(
+      [
+        { height: "0px", opacity: 0 },
+        { height: p.scrollHeight + "px", opacity: 1 },
+      ],
+      { duration: 340, easing: "cubic-bezier(0.22, 0.8, 0.28, 1)" },
+    );
+    anim.onfinish = function () {
+      p.style.overflow = "";
+    };
+  }
+
+  function closePanel(details) {
+    var p = panel(details);
+    if (!p) return;
+    p.style.overflow = "hidden";
+    var anim = p.animate(
+      [
+        { height: p.scrollHeight + "px", opacity: 1 },
+        { height: "0px", opacity: 0 },
+      ],
+      { duration: 260, easing: "cubic-bezier(0.4, 0, 0.6, 1)" },
+    );
+    anim.onfinish = function () {
+      details.open = false;
+      p.style.overflow = "";
+    };
+  }
+
+  document
+    .querySelectorAll(".p-mobile details, .lembaga .view-d .dblock")
+    .forEach(function (details) {
+      var summary = details.querySelector("summary");
+      if (!summary) return;
+      summary.addEventListener("click", function (e) {
+        if (reduce.matches) return;
+        if (details.classList.contains("dblock") && !mobile.matches) return;
+        e.preventDefault();
+        if (details.open) closePanel(details);
+        else openPanel(details);
+      });
+    });
+})();
