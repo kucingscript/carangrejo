@@ -104,6 +104,28 @@ ul {
   align-items: end;
   margin-bottom: 2.8rem;
 }
+.shead {
+  position: relative;
+}
+.shead > * {
+  position: relative;
+  z-index: 1;
+}
+.shead::before {
+  content: attr(data-num);
+  position: absolute;
+  top: -0.22em;
+  right: 0;
+  z-index: 0;
+  font-size: clamp(5.5rem, 13vw, 10.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--green);
+  opacity: 0.08;
+  pointer-events: none;
+  user-select: none;
+}
 .kicker {
   grid-column: 1/-1;
   font-size: 0.78rem;
