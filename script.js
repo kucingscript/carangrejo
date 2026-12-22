@@ -63,3 +63,25 @@
     if (search) search.addEventListener("input", apply);
   });
 })();
+
+// Accordion Lembaga Mitra hanya di mobile. Di desktop semua blok terbuka.
+(function () {
+  var mobile = window.matchMedia("(max-width: 760px)");
+  var blocks = document.querySelectorAll(".lembaga .view-d .dblock");
+  if (!blocks.length) return;
+
+  function sync() {
+    blocks.forEach(function (block, index) {
+      block.open = mobile.matches ? index === 0 : true;
+    });
+  }
+
+  blocks.forEach(function (block) {
+    block.addEventListener("toggle", function () {
+      if (!mobile.matches && !block.open) block.open = true;
+    });
+  });
+
+  sync();
+  mobile.addEventListener("change", sync);
+})();

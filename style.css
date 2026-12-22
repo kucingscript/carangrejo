@@ -378,10 +378,23 @@ ul {
 .rw .dblock {
   padding: 1.9rem 0;
 }
-.dlabel > span {
+.lembaga .dblock summary.dlabel {
+  list-style: none;
+  pointer-events: none;
+}
+.lembaga .dblock summary.dlabel::-webkit-details-marker {
+  display: none;
+}
+.dlabel > span.dnum {
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--green);
+}
+.dlabel .dcount {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.82rem;
+  color: rgba(17, 17, 17, 0.58);
 }
 .dlabel h3 {
   font-size: 2.6rem;
@@ -442,7 +455,7 @@ footer strong {
     background: none;
   }
   .hero-card {
-    height: 80svh;
+    height: 100svh;
     min-height: 0;
     border-radius: 0;
     box-shadow: none;
@@ -559,6 +572,68 @@ footer strong {
     grid-template-columns: 1fr;
     gap: 1.1rem;
     padding: 1.8rem 0;
+  }
+  .lembaga .dblock {
+    border-top: 1.5px solid var(--ink);
+    padding: 0;
+  }
+  .lembaga .dblock:last-child {
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .lembaga .dblock summary.dlabel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.5rem;
+    padding: 1rem 0;
+    cursor: pointer;
+    list-style: none;
+    pointer-events: auto;
+  }
+  .lembaga .dblock summary.dlabel::-webkit-details-marker {
+    display: none;
+  }
+  .lembaga .dblock summary.dlabel::after {
+    content: "+";
+    position: static;
+    margin-left: auto;
+    font-size: 1.2rem;
+    line-height: 1;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .lembaga .dblock[open] summary.dlabel::after {
+    content: "\2212";
+  }
+  .lembaga .dlabel .dnum {
+    font-size: 0.72rem;
+  }
+  .lembaga .dblock .dlabel h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  .lembaga .dlabel .full {
+    display: none;
+  }
+  .lembaga .dlabel .dcount {
+    display: inline;
+    margin: 0;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .lembaga .dlabel .ddesc {
+    display: none;
+    flex-basis: 100%;
+    margin-top: 0.35rem;
+  }
+  .lembaga .dblock[open] .dlabel .ddesc {
+    display: block;
+  }
+  .lembaga .dlist {
+    padding-bottom: 0.6rem;
   }
   .dlabel h3 {
     font-size: 2.1rem;
